@@ -14,3 +14,7 @@ eval/results/*
 
 # downloaded public datasets
 data/
+
+# website build files
+web/node_modules/
+web/dist/

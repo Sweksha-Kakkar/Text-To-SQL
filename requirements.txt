@@ -7,3 +7,6 @@ numpy>=2.1
 python-dotenv>=1.0
 pydantic>=2.8
 openpyxl>=3.1  # reading uploaded .xlsx files
+fastapi>=0.115  # website server (api/)
+uvicorn>=0.30
+python-multipart>=0.0.9  # file uploads

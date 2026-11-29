@@ -249,7 +249,7 @@ def create_dataset(title: str, frames: dict[str, pd.DataFrame], rules: str = "",
             sql.Identifier(schema), reader))
 
         meta = load_schema(conn, tables, schema)
-        _link_tables(conn, schema, meta)
+        link_tables(conn, schema, meta)
         text = {t: meta[t].to_text() for t in tables}
         facts = data_facts(conn, schema, tables)
         conn.execute("INSERT INTO rag.datasets (name, title, tables, schema_text, data_facts, rules) "
@@ -258,7 +258,7 @@ def create_dataset(title: str, frames: dict[str, pd.DataFrame], rules: str = "",
     return Dataset(name, title, schema, tables, text, facts, rules.strip()), notes
 
 
-def _link_tables(conn, schema: str, meta: dict) -> None:
+def link_tables(conn, schema: str, meta: dict) -> None:
     """Uploads have no foreign keys, so guess them: a shared '*_id' column that is
     unique in exactly one table is treated as pointing there."""
     names = {c.name for t in meta.values() for c in t.columns if c.name.endswith("_id")}

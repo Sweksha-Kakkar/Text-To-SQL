@@ -1,12 +1,14 @@
-# TableTalk 🗄️💬
+# TableTalk
 
 **Ask a database questions in plain English.** TableTalk writes the SQL, checks that it is safe, runs it, and shows the answer as a **table** and a **chart**, along with the exact query it used.
 
-![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
-![Gemini](https://img.shields.io/badge/Google%20Gemini-3.5%20Flash-8E75B2?logo=googlegemini&logoColor=white)
-![RAG](https://img.shields.io/badge/RAG-embeddings%20%2B%20BFS-1baf7a)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-1baf7a?style=for-the-badge)
 
 > **Example:** *"Which 3 sub-categories made the most profit in FY2026?"*
 >
@@ -14,7 +16,7 @@
 
 ---
 
-## 💡 What problem does it solve?
+## What problem does it solve?
 
 A shop keeps its information (customers, products, orders) in a **database**. Think of it as a set of very big Excel sheets.
 
@@ -22,37 +24,51 @@ To ask the database a question, you must write in a language called **SQL**. Man
 
 **TableTalk lets you ask in normal English.** It works like a **translator** between a person and a database.
 
-## ✨ What you can do
+## What you can do
 
 | Feature | What it means |
 |---|---|
-| **Answers in easy words** | Each result comes with a short plain-English explanation |
+| **Answers in easy words** | Each result comes with a short explanation |
+| **Three languages** | The website works in English, Hindi and Hinglish |
+| **Day and night mode** | Pick whichever is easier to read |
 | **Upload your own data** | Add CSV or Excel files and ask questions about them |
 | **Ask back** | If your question is unclear, it can ask what you meant instead of guessing |
 | **Thumbs up / down** | A liked answer is reused as an example for similar questions |
 | **Write your own rules** | Tell it what words like *revenue* mean for your data |
 | **Demo store** | A ready-made example to try without uploading anything |
 
+## The pages
+
+| Page | What you do there |
+|---|---|
+| **Home** | See what TableTalk does and ask a first question |
+| **Ask** | Chat with your data and get tables, charts and the SQL |
+| **Your data** | Upload files, leave out private columns, add rules |
+| **Database** | See the tables, their columns and how they connect |
+| **Results** | See the accuracy tests, question by question |
+| **Help** | How to start, how to ask clearly, common questions |
+
 ### Uploading data
 
 1. Open **Your data** and choose your files.
-2. Check the columns. Ones that look private (email, phone, address) are suggested to be **left out**.
+2. Check the columns. Ones that look private (email, phone, address) are unticked for you, so they are **left out**.
 3. Give it a name, add rules if you like, and click **Create dataset**.
-4. Pick it under **Dataset** in the sidebar and ask.
+4. Click **Ask questions now**.
 
 > **Privacy:** your questions, table and column names, some column values and your rules are sent to Google's Gemini. With **Explain results** on (the default), up to 30 rows of each result are sent too. Do not upload confidential data.
 
-## 🧩 The main parts
+## The main parts
 
 | Part | What it is | In easy words |
 |---|---|---|
 | **PostgreSQL** | The database | The cupboard where all the data is kept |
 | **Python** | The programming language | The worker who connects everything |
 | **Gemini** | Google's AI model | The brain that writes the SQL |
-| **Streamlit** | A tool for making web pages in Python | The screen you see and type on |
+| **React** | A tool for building web pages | The screen you see and type on |
+| **FastAPI** | A Python web server | The messenger between the screen and Python |
 | **RAG** | Giving the AI helpful notes before it answers | An open-book exam |
 
-## 🗃️ The demo data
+## The demo data
 
 It is a **made-up online store**, so no real people are in it. It has **10 tables**:
 
@@ -100,7 +116,7 @@ erDiagram
   <img alt="Orders per month" src="docs/images/monthly_orders_light.png" width="720">
 </picture>
 
-## 🤔 Why not just ask the AI directly?
+## Why not just ask the AI directly?
 
 The AI knows SQL, but it **doesn't know this company's rules**.
 
@@ -119,7 +135,7 @@ There are **49 notes**:
 - **18** business rules
 - **21** solved example questions
 
-## ⚙️ What happens when you ask a question
+## What happens when you ask a question
 
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": false}} }%%
@@ -150,7 +166,7 @@ flowchart TD
 |---|---|
 | *List the customers who live in Japan* | **No matching data.** No customers live in Japan, and it tells you which countries do exist. |
 
-## 🔒 Safety: 3 locks
+## Safety: 3 locks
 
 What if the AI writes *"delete all customers"*?
 
@@ -160,13 +176,13 @@ What if the AI writes *"delete all customers"*?
 | **2. Limited user** | The database user that runs the query only has permission to **read** |
 | **3. Timer** | Any query running longer than **8 seconds** is stopped |
 
-## 🧠 A bit of DSA inside
+## A bit of DSA inside
 
 Sometimes two tables are not directly connected, so you must go through other tables, like changing trains.
 
 **BFS (Breadth-First Search)** finds the route with the fewest stops. It is used in the mode that sends the AI only the relevant tables. The default mode sends all 10 tables.
 
-## 📊 How do we know it works?
+## How do we know it works?
 
 There is an exam of **25 questions**, each with a correct query written by hand. A question passes if the AI's query returns the **same data**.
 
@@ -211,29 +227,31 @@ python -m eval.run_real_eval        # scores them
 > - The demo store run (25 Nov 2026) and the real data run (28 Nov 2026) were both answered by the smaller model `gemini-3.5-flash-lite`.
 > - The real data questions and rules were also written by the same person. An earlier run with rules scored 11/12, so answers can vary between runs.
 
-## 📁 Which file does what
+## Which file does what
 
 | File or folder | Job |
 |---|---|
-| [`app.py`](app.py) | The screen: Ask, Your data, Database and Evaluation pages |
-| [`core/datasets.py`](core/datasets.py) | Handles uploaded files |
-| [`core/feedback.py`](core/feedback.py) | Saves thumbs up and down |
-| [`scripts/load_real_data.py`](scripts/load_real_data.py) | Loads the two public datasets |
-| [`config.py`](config.py) | Settings, like model names and limits |
+| [`web/src/`](web/src/) | The website: pages, charts and the three languages |
+| [`api/server.py`](api/server.py) | The web server the website talks to |
 | [`core/pipeline.py`](core/pipeline.py) | The manager that runs the steps in order (**start reading here**) |
 | [`core/llm.py`](core/llm.py) | Talks to Gemini |
 | [`core/sql_guard.py`](core/sql_guard.py) | The security guard |
 | [`core/executor.py`](core/executor.py) | Runs the query |
 | [`core/schema.py`](core/schema.py) | Reads the table details |
+| [`core/datasets.py`](core/datasets.py) | Handles uploaded files |
+| [`core/feedback.py`](core/feedback.py) | Saves thumbs up and down |
 | [`rag/retriever.py`](rag/retriever.py) | Finds useful notes and does BFS |
 | [`rag/build_index.py`](rag/build_index.py) | Prepares the notes |
 | [`rag/knowledge/`](rag/knowledge/) | The business rules and examples |
 | [`db/`](db/) | Creates the database and fills it with data |
 | [`eval/`](eval/) | The exam |
+| [`scripts/`](scripts/) | Starts the database and website, loads the public datasets |
+| [`config.py`](config.py) | Settings, like model names and limits |
+| [`app.py`](app.py) | The earlier Streamlit screen, still usable |
 
-## 🚀 Run it on your computer
+## Run it on your computer
 
-**You need:** Python 3.11+, PostgreSQL 15+, and a free Gemini API key from [Google AI Studio](https://aistudio.google.com).
+**You need:** Python 3.11+, Node.js 22.12+, PostgreSQL 15+, and a free Gemini API key from [Google AI Studio](https://aistudio.google.com).
 
 **1. Download and install**
 
@@ -260,8 +278,21 @@ PG_SUPERUSER_PASSWORD=your-postgres-password
 ```bash
 python -m db.setup_db        # creates the database and loads the data
 python -m rag.build_index    # prepares the 49 notes
-streamlit run app.py         # opens at http://localhost:8501
+
+cd web
+npm install                  # downloads what the website needs
+npm run build                # builds the pages
+cd ..
+python -m api.server         # open http://localhost:8000
 ```
+
+The website runs only on your own computer. On Windows with the portable PostgreSQL below, one command starts everything:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start_website.ps1
+```
+
+The earlier Streamlit screen still works with `streamlit run app.py`.
 
 To run the exam again: `python -m eval.run_eval`
 
@@ -272,9 +303,8 @@ Download the *binaries* zip from EnterpriseDB, extract it to `%LOCALAPPDATA%\Pro
 
 </details>
 
-## 🛣️ Future ideas
+## Future ideas
 
 - [ ] Fine-tune a small open model (Gemma) and compare it with Gemini on the same exam
 - [ ] Move the note search into PostgreSQL using **pgvector**
-- [ ] A better-looking user interface
-- [ ] Put the app online
+- [ ] Put the website online
