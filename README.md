@@ -302,9 +302,3 @@ To run the exam again: `python -m eval.run_eval`
 Download the *binaries* zip from EnterpriseDB, extract it to `%LOCALAPPDATA%\Programs\PostgreSQL17`, run `initdb`, then start and stop the server with [`scripts/start_db.ps1`](scripts/start_db.ps1) and [`scripts/stop_db.ps1`](scripts/stop_db.ps1).
 
 </details>
-
-## Future ideas
-
-- [ ] Fine-tune a small open model (Gemma) and compare it with Gemini on the same exam
-- [ ] Move the note search into PostgreSQL using **pgvector**
-- [ ] Put the website online
